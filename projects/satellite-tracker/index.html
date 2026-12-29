@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satellite tracker with radio tuning · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/satellite-tracker/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/">&larr; All projects</a>
+    <h1>Satellite tracker with radio tuning</h1>
+    <div class="intro"><p>A desktop app in C++ and Qt that shows which satellites are above you right now, with their radio frequencies. Pick one, and it tunes a software-defined radio to the satellite and corrects for Doppler shift as it passes.</p></div>
+  </section>
+
+  <figure class="page-image">
+    <img src="/static/pages/img/site/satellite-tracker.webp?v=00cfc8522c" alt="A laptop running the satellite tracker: a round sky map beside a table of satellites, with a radio app and a USB radio receiver.">
+    <figcaption>Tracking COSMOS 2532, with Gqrx tuned to its 387 MHz downlink through a Nooelec RTL-SDR receiver. </figcaption>
+  </figure>
+
+  
+
+  
+  <div class="columns columns-3">
+    
+      <div class="col col-left">
+        
+          <article class="card">
+  <figure class="card-image">
+    <img src="/static/pages/img/site/satellite-tracker-sky-map.webp?v=de997c746e" alt="A round sky map with four satellites, their paths and their speeds." loading="lazy">
+    
+  </figure>
+  <h2>Sky map</h2>
+  <div class="card-body"><p>Satellites above the horizon, updated every 2 seconds. Blue is approaching and red is departing. A faint map of coastlines and borders can sit under the sky.</p></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-center">
+        
+          <article class="card">
+  
+  <h2>What it does</h2>
+  <div class="card-body"><ul>
+<li>Predicts passes for every satellite, up to a week ahead</li>
+<li>Filters for passes your receiver can pick up</li>
+<li>Starts tuning 2 minutes before a chosen satellite rises</li>
+<li>Loads catalogs from CelesTrak, including amateur radio and Starlink</li>
+<li>Serves its data to other programs through a local JSON API</li>
+</ul></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>How accurate it is</h2>
+  <div class="card-body"><p>Positions come from the standard SGP4/SDP4 orbit model. They agree with the Skyfield library to within about 0.01° in the sky. The age of the orbit data is the main limit.</p></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-right">
+        
+          <article class="card">
+  
+  <h2>Radio control</h2>
+  <div class="card-body"><p>It steers Gqrx, SDR++ or a hardware radio over the Hamlib rigctl protocol, and updates the frequency once a second. For a low orbit, Doppler shift reaches about ±10 kHz at 435 MHz.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Code</h2>
+  <div class="card-body"><p>The code and its documentation are on GitHub.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/Satellite-Tracker-with-Radio-Frequencies">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

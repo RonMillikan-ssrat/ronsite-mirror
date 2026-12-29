@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earthquake detection in West Texas · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/quake-detector/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/">&larr; All projects</a>
+    <h1>Earthquake detection in West Texas</h1>
+    <div class="intro"><p>Machine learning that finds earthquakes in live seismic data from the Permian Basin. In one hour of recordings it found all 6 cataloged earthquakes and 19 more detections that were not in the catalog.</p></div>
+  </section>
+
+  <figure class="page-image">
+    <img src="/static/pages/img/site/quake-detector.webp?v=681085e85a" alt="Waveforms from ten seismic stations sorted by distance, with blue and red lines marking the P and S wave arrivals.">
+    <figcaption>An earthquake that was not in the catalog, on 11 October 2026. Solid lines are the arrivals the model picked, and dotted lines are the predicted ones. Seismic data: TexNet.</figcaption>
+  </figure>
+
+  
+
+  
+  <div class="columns columns-3">
+    
+      <div class="col col-left">
+        
+          <article class="card">
+  
+  <h2>How it works</h2>
+  <div class="card-body"><ul>
+<li>PhaseNet, a pretrained neural network, picks P and S wave arrivals</li>
+<li>PyOcto groups the arrivals into events</li>
+<li>Built with SeisBench and ObsPy, in containers for Kubernetes</li>
+</ul></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-center">
+        
+          <article class="card">
+  
+  <h2>One hour, 33 stations</h2>
+  <div class="card-body"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Events detected</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Cataloged events found</td>
+<td>6 of 6</td>
+</tr>
+<tr>
+<td>Not in the catalog</td>
+<td>19</td>
+</tr>
+<tr>
+<td>… real by both checks</td>
+<td>12</td>
+</tr>
+<tr>
+<td>… supported by one check only</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>The two checks are a visual review and waveform similarity. The hour is 07:30 to 08:30 UTC on 11 October 2026.</p></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-right">
+        
+          <article class="card">
+  
+  <h2>Known limits</h2>
+  <div class="card-body"><p>Well-recorded events land about 5 km from their catalog positions. The likely cause is the simple velocity model, which uses one speed for all rock. Depths are not meaningful yet.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Code</h2>
+  <div class="card-body"><p>The code and its documentation are on GitHub.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/quake-detector">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

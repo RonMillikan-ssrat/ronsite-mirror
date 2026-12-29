@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labeling faults in seismic data · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/seismic-fault-labeling/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/">&larr; All projects</a>
+    <h1>Labeling faults in seismic data</h1>
+    <div class="intro"><p>Interpreters mark faults as lines on every tenth section or so, and leave the rest of the volume unlabeled. This project turns those sparse lines into training masks for a neural network, and keeps track of what was not labeled.</p></div>
+  </section>
+
+  <figure class="page-image">
+    <img src="/static/pages/img/site/seismic-fault-labeling.webp?v=d8d3fd8cb6" alt="A seismic section of layered rock with one steep fault traced in red.">
+    <figcaption>Inline 250 of the F3 survey, with the picked fault in red. Seismic data: F3 Demo 2023, dGB Earth Sciences.</figcaption>
+  </figure>
+
+  
+
+  
+  <div class="columns columns-3">
+    
+      <div class="col col-left">
+        
+          <article class="card">
+  
+  <h2>The steps</h2>
+  <div class="card-body"><ol>
+<li>Extract sections from the SEG-Y file</li>
+<li>Trace faults as lines in labelme</li>
+<li>Turn the lines into masks and check them</li>
+<li>Mark everything else as unlabeled, so training ignores it</li>
+</ol></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-center">
+        
+          <article class="card">
+  
+  <h2>The labels</h2>
+  <div class="card-body"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traces in the survey</td>
+<td>600,515</td>
+</tr>
+<tr>
+<td>Sections labeled</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Share of the volume</td>
+<td>6.3%</td>
+</tr>
+<tr>
+<td>Fault pixels, of those labeled</td>
+<td>0.14%</td>
+</tr>
+</tbody>
+</table></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-right">
+        
+          <article class="card">
+  
+  <h2>What I learned</h2>
+  <div class="card-body"><p>With so few fault pixels, a network can score well by predicting no fault anywhere. Training needs a loss that allows for that, and precision and recall instead of accuracy.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Code</h2>
+  <div class="card-body"><p>The code and its documentation are on GitHub.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/seismic-fault-labeling">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

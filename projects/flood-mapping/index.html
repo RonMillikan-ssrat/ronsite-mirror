@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping water from radar satellites · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/flood-mapping/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/">&larr; All projects</a>
+    <h1>Mapping water from radar satellites</h1>
+    <div class="intro"><p>Radar sees through cloud and darkness, so it can look at the ground during a storm. This pipeline takes public ICEYE radar scenes, checks their calibration, and runs a neural network that marks the water in each one. It runs on AWS, on a machine that shuts itself down when the job ends.</p></div>
+  </section>
+
+  <section class="flood" aria-label="Maps and live status">
+  <figure class="flood-hero">
+    <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/sundarbans-radar.webp?v=083d1e4bd7" width="2000" height="1163" alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south.">
+  <img class="compare-top" src="/static/pages/img/flood/sundarbans-water.webp?v=5fb83e1517" width="2000" height="1163" alt="The same image with the model's water shown in blue, along nearly all the channels and part of the sea.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Sundarbans: share of the image showing the model's water">
+</div>
+
+    <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
+      Drag to compare. The model follows nearly all the tidal channels, but misses the brightest part of
+      the open sea. In the full scene it found 59% of the known permanent water, and marked 1.0% of the
+      land that is normally dry. The likely main cause of the misses is the satellite’s steep view, which
+      makes water look bright to radar. Wind can add to that.</figcaption>
+  </figure>
+
+  <div class="flood-status" id="flood-status" data-src="https://floodintel-status-423360723965.s3.amazonaws.com/status.json">
+    <div class="flood-status-head">
+      <h3>Pipeline status</h3>
+      <a href="https://floodintel-status-423360723965.s3.amazonaws.com/widget.html">All runs and maps &rarr;</a>
+    </div>
+    <p class="flood-status-note" data-note role="status">Live figures need JavaScript. The full status page is linked here.</p>
+    <dl data-figures hidden></dl>
+  </div>
+
+  <div class="flood-latest">
+    <h3>Latest run</h3>
+    <p>The newest scenes from the run of 26 December 2026, mapped by model version floodintel-resunet-joint2.
+      Each picture is the whole scene, usually more than 100 km across. The captions come from the run’s own
+      scores against public maps of permanent water.</p>
+    <div class="flood-gallery">
+      <figure>
+        <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/latest/v0jpv3-20260904-radar.webp?v=8dd4914857" width="1200" height="1118" loading="lazy" alt="Radar image of the whole scene, north up.">
+  <img class="compare-top" src="/static/pages/img/flood/latest/v0jpv3-20260904-water.webp?v=a58d501e52" width="1200" height="1118" loading="lazy" alt="The same image with the model&#x27;s water shown in blue.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Northeastern Caspian Sea, Kazakhstan: share of the image showing the model's water">
+</div>
+
+        <figcaption><strong>Northeastern Caspian Sea, Kazakhstan.</strong> The model marked 72% of the scene as water and found 81% of the known permanent water. It also marked 3.0% of the land that is normally dry.
+          4 September 2026, <a href="https://www.openstreetmap.org/?mlat=46.37&amp;mlon=52.261#map=8/46.37/52.261">46.4° N, 52.3° E</a>.</figcaption>
+      </figure>
+      <figure>
+        <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/latest/tyftb0-20260904-radar.webp?v=39397518bd" width="1142" height="1200" loading="lazy" alt="Radar image of the whole scene, north up.">
+  <img class="compare-top" src="/static/pages/img/flood/latest/tyftb0-20260904-water.webp?v=6c6d39d7da" width="1142" height="1200" loading="lazy" alt="The same image with the model&#x27;s water shown in blue.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Taklamakan Desert, China: share of the image showing the model's water">
+</div>
+
+        <figcaption><strong>Taklamakan Desert, China.</strong> The model marked 0.2% of the scene as water. There is almost no known permanent water here.
+          4 September 2026, <a href="https://www.openstreetmap.org/?mlat=38.983&amp;mlon=82.271#map=8/38.983/82.271">39.0° N, 82.3° E</a>.</figcaption>
+      </figure>
+      <figure>
+        <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/latest/kxz4q1-20260829-radar.webp?v=74430ae6d4" width="907" height="1200" loading="lazy" alt="Radar image of the whole scene, north up.">
+  <img class="compare-top" src="/static/pages/img/flood/latest/kxz4q1-20260829-water.webp?v=528a62cc27" width="907" height="1200" loading="lazy" alt="The same image with the model&#x27;s water shown in blue.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Lake Victoria, East Africa: share of the image showing the model's water">
+</div>
+
+        <figcaption><strong>Lake Victoria, East Africa.</strong> The model marked 24% of the scene as water and found 29% of the known permanent water. It also marked 2.2% of the land that is normally dry.
+          29 August 2026, <a href="https://www.openstreetmap.org/?mlat=-1.001&amp;mlon=32.6#map=8/-1.001/32.6">1.0° S, 32.6° E</a>.</figcaption>
+      </figure>
+      </div>
+  </div>
+
+
+  <div class="flood-gallery">
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/java-radar.webp?v=454f9f0883" width="1200" height="900" loading="lazy" alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south.">
+  <img class="compare-top" src="/static/pages/img/flood/java-water.webp?v=da71a5158e" width="1200" height="900" loading="lazy" alt="The same image with the model's water shown in blue, along the coast and on part of the sea, with a patch in the crater.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="88" step="1" aria-label="East Java: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>East Java, Indonesia.</strong> The Tengger caldera, which holds Mount Bromo, with Semeru to its south. In the full scene the model found 84% of the known permanent water and marked 0.3% of the dry land. The blue patch inside the caldera is false: that is its plain of volcanic sand. 28 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/malacca-radar.webp?v=14e4cf818f" width="1200" height="900" loading="lazy" alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore.">
+  <img class="compare-top" src="/static/pages/img/flood/malacca-water.webp?v=dd98dd6106" width="1200" height="900" loading="lazy" alt="The same image with the model's water shown in blue, over nearly all of the sea except some patches.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Strait of Malacca: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, and the model marks nearly all of it. In the full scene it found 95% of the known permanent water, but also marked 7.5% of the dry land. Bright dots are ships, and Kuala Lumpur’s airport is on the Malaysian shore. 27 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/namib-radar.webp?v=f40c3b83b1" width="1200" height="900" loading="lazy" alt="Radar image of long parallel dune ridges, cut by a pale dry valley.">
+  <img class="compare-top" src="/static/pages/img/flood/namib-water.webp?v=492a543585" width="1200" height="900" loading="lazy" alt="The same image with the model's water shown as large blue patches across the dunes.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Namib Sand Sea: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> Dunes around the dry valley that leads to Sossusvlei. The blue patches here are almost certainly false: smooth sand can look like water to radar. In the full scene, which reaches the Atlantic, the model found nearly all the known water, but also marked 11% of the dry land. 17 August 2026.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="flood-miss">
+    <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/atacama-radar.webp?v=07546e6bdd" width="1600" height="1167" loading="lazy" alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle.">
+  <img class="compare-top" src="/static/pages/img/flood/atacama-water.webp?v=f835ccb7ce" width="1600" height="1167" loading="lazy" alt="The same image with the model's water shown in blue patches on dry desert and on the salt flat.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Atacama: share of the image showing the model's water">
+</div>
+
+    <figcaption>
+      <h3>Where it still goes wrong</h3>
+      <p>This is the Atacama Desert in Chile, one of the driest places on Earth, on
+        18 August 2026. The model marked 2.3% of the full scene as water, and nearly all of that is dry ground. It also
+        found only 16% of the little permanent water that is there.</p>
+      <p>Smooth desert reflects little radar back to the satellite, and so does calm water. The pipeline
+        now flags desert scenes, because water marked in them can’t be relied on.</p>
+      <p>These scores are for permanent water. There are no flood labels for the open ICEYE scenes, so how
+        well the model finds floods in them has not been measured.</p>
+    </figcaption>
+  </figure>
+
+  <p class="flood-more"><a href="/projects/flood-mapping/progress/">How the model improved &rarr;</a></p>
+
+  <p class="flood-credit">Radar images: contains ICEYE open data,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from the
+    <a href="https://registry.opendata.aws/iceye-opendata/">ICEYE SAR Open Dataset</a>.
+    Rotated to north-up, cropped and contrast-stretched; water overlay added.</p>
+
+</section>
+<script src="/static/pages/js/flood.js?v=5b34c39e9d" defer></script>
+
+  
+
+  
+
+  
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

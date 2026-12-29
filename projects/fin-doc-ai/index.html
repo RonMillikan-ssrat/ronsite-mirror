@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fin-doc-ai: answering questions from financial filings · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/fin-doc-ai/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/">&larr; All projects</a>
+    <h1>fin-doc-ai: answering questions from financial filings</h1>
+    <div class="intro"><p>An AI platform for documents: it reads company annual reports, finds the pages that answer a question, and has a large language model answer with page citations. Every step is checked against a set of 150 questions with known answers, and every run leaves an audit record.</p></div>
+  </section>
+
+  <figure class="page-image">
+    <img src="/static/pages/img/site/fin-doc-ai-progression.webp?v=3abe00d78c" alt="Bar chart of how often the page holding the answer is in the top 5 results, rising from 0.127 for plain keyword search to 0.487 for meaning-based search with company and year filters.">
+    <figcaption>How often the page with the answer is in the top 5 results, as each change is added. 150 FinanceBench questions. </figcaption>
+  </figure>
+
+  
+
+  
+  <div class="columns columns-3">
+    
+      <div class="col col-left">
+        
+          <article class="card">
+  
+  <h2>How it works</h2>
+  <div class="card-body"><ol>
+<li>Download annual reports from SEC EDGAR, plus the FinanceBench reports as PDFs</li>
+<li>Pull out the text page by page and split it into chunks</li>
+<li>Index the chunks two ways: keyword search (BM25) and meaning-based search (bge-m3 embeddings)</li>
+<li>Read the company and fiscal year from the question and filter on them</li>
+<li>Send the top pages to Claude, which answers and cites the pages it used, or says the pages aren't enough</li>
+</ol></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-center">
+        
+          <article class="card">
+  
+  <h2>Results</h2>
+  <div class="card-body"><p>Measured on 150 FinanceBench questions about public companies' filings.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answer page in top 5, keyword search</td>
+<td>0.127</td>
+</tr>
+<tr>
+<td>Same, meaning-based search with filters</td>
+<td>0.487</td>
+</tr>
+<tr>
+<td>Answer page in top 20</td>
+<td>0.780</td>
+</tr>
+<tr>
+<td>Correct when it answered</td>
+<td>82 of 94 (87%)</td>
+</tr>
+<tr>
+<td>Correct when the answer page was retrieved</td>
+<td>63 of 66</td>
+</tr>
+<tr>
+<td>Cited the page holding the answer, when it had it</td>
+<td>72 of 73</td>
+</tr>
+</tbody>
+</table>
+<p>When it couldn't find the page, it mostly declined instead of guessing.</p></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-right">
+        
+          <article class="card">
+  
+  <h2>Checking the checker</h2>
+  <div class="card-body"><p>Answers are graded by a second model. I graded a sample of 15 by hand: both grader models agreed with me on all 15, and with each other on 148 of 150. Changes are kept only when a paired sign test says they help; adding keyword search to meaning-based search did not, so it was left out.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Audit trail</h2>
+  <div class="card-body"><p>Each stage records checksums of its inputs and outputs, the git commit and the settings, in logs where every record holds the hash of the one before. Any edit to the history breaks the chain, and one command checks it.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Code</h2>
+  <div class="card-body"><p>The code and its documentation are on GitHub.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/fin-doc-ai">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

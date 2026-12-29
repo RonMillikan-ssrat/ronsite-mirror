@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="page">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    
+    <h1>Projects</h1>
+    <div class="intro"><p>Pick a project to read more. Most of the code is on <a href="https://github.com/RonMillikan-ssrat">GitHub</a>.</p></div>
+  </section>
+
+  
+
+  <ul class="menu">
+  <li class="menu-item">
+    <img src="/static/pages/img/flood/java-coast-water.webp?v=155f52f30b" alt="Radar image of the north coast of East Java, with the sea and a small round lake that the model marked as water in blue.">
+    <div class="menu-text">
+      <h2><a href="/projects/flood-mapping/">Mapping water from radar satellites</a></h2>
+      <p>Radar sees through cloud and darkness, so it can look at the ground during a storm. This pipeline takes public ICEYE radar scenes, checks their calibration, and runs a neural network that marks the water in each one. It runs on AWS, on a machine that shuts itself down when the job ends.</p>
+      <p class="menu-tools"><strong>Tools:</strong> Docker, Kubernetes, Jupyter Notebooks, AWS, Airflow</p>
+      <p class="menu-credit">Contains ICEYE open data, CC BY 4.0. Cropped, contrast-stretched, water overlay added.</p>
+    </div>
+  </li>
+  <li class="menu-item">
+    <img src="/static/pages/img/site/satellite-tracker.webp?v=00cfc8522c" alt="A laptop running the satellite tracker: a round sky map beside a table of satellites, with a radio app and a USB radio receiver.">
+    <div class="menu-text">
+      <h2><a href="/projects/satellite-tracker/">Satellite tracker with radio tuning</a></h2>
+      <p>A desktop app in C++ and Qt that shows which satellites are above you right now, with their radio frequencies. Pick one, and it tunes a software-defined radio to the satellite and corrects for Doppler shift as it passes.</p>
+      <p class="menu-tools"><strong>Tools:</strong> C++17, Qt 6, CMake, SGP4, Hamlib (rigctld), Gqrx and SDR++, CelesTrak orbit data, Python (MCP server)</p>
+      
+    </div>
+  </li>
+  <li class="menu-item">
+    <img class="menu-img-contain" src="/static/pages/img/site/fin-doc-ai-progression.webp?v=3abe00d78c" alt="Bar chart of how often the page holding the answer is in the top 5 results, rising from 0.127 for plain keyword search to 0.487 for meaning-based search with company and year filters." loading="lazy">
+    <div class="menu-text">
+      <h2><a href="/projects/fin-doc-ai/">fin-doc-ai: answering questions from financial filings</a></h2>
+      <p>An AI platform for documents: it reads company annual reports, finds the pages that answer a question, and has a large language model answer with page citations. Every step is checked against a set of 150 questions with known answers, and every run leaves an audit record.</p>
+      <p class="menu-tools"><strong>Tools:</strong> Python, SEC EDGAR, pypdf, NumPy and SciPy (BM25), bge-m3 (sentence-transformers, PyTorch), Claude API, matplotlib, pytest, GitHub Actions</p>
+      
+    </div>
+  </li>
+  <li class="menu-item">
+    <img src="/static/pages/img/site/quake-detector.webp?v=681085e85a" alt="Waveforms from ten seismic stations sorted by distance, with blue and red lines marking the P and S wave arrivals." loading="lazy">
+    <div class="menu-text">
+      <h2><a href="/projects/quake-detector/">Earthquake detection in West Texas</a></h2>
+      <p>Machine learning that finds earthquakes in live seismic data from the Permian Basin. In one hour of recordings it found all 6 cataloged earthquakes and 19 more detections that were not in the catalog.</p>
+      <p class="menu-tools"><strong>Tools:</strong> Python, SeisBench, PhaseNet, ObsPy, PyOcto, Redis, PostgreSQL, Prometheus, Grafana, Docker, Kubernetes</p>
+      <p class="menu-credit">Seismic data: TexNet.</p>
+    </div>
+  </li>
+  <li class="menu-item">
+    <img src="/static/pages/img/site/segyscope.webp?v=8d4ea3b1dd" alt="Two views of a synthetic seismic cube: a vertical section of layered reflectors, and a time slice cut by a fault." loading="lazy">
+    <div class="menu-text">
+      <h2><a href="/projects/segyscope/">segyscope: seismic files in Rust</a></h2>
+      <p>A fast reader for SEG-Y, the standard file format for seismic data. It comes as a command-line tool and as a Python package that returns NumPy arrays.</p>
+      <p class="menu-tools"><strong>Tools:</strong> Rust (memmap2, rayon, clap), PyO3 and maturin, Python, NumPy</p>
+      
+    </div>
+  </li>
+  <li class="menu-item">
+    <img src="/static/pages/img/site/seismic-fault-labeling.webp?v=d8d3fd8cb6" alt="A seismic section of layered rock with one steep fault traced in red." loading="lazy">
+    <div class="menu-text">
+      <h2><a href="/projects/seismic-fault-labeling/">Labeling faults in seismic data</a></h2>
+      <p>Interpreters mark faults as lines on every tenth section or so, and leave the rest of the volume unlabeled. This project turns those sparse lines into training masks for a neural network, and keeps track of what was not labeled.</p>
+      <p class="menu-tools"><strong>Tools:</strong> Python, OpendTect, segyio, labelme, NumPy, SciPy, Keras and TensorFlow (FaultSeg3D), matplotlib</p>
+      <p class="menu-credit">Seismic data: F3 Demo 2023, dGB Earth Sciences.</p>
+    </div>
+  </li>
+  </ul>
+
+
+  <h2 class="columns-title">More projects</h2>
+  <div class="columns columns-3">
+    
+      <div class="col col-left">
+        
+          <article class="card">
+  
+  <h2>seismic-fault-eval-pipeline</h2>
+  <div class="card-body"><p>Evaluation and monitoring pipeline for seismic fault-detection models.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/seismic-fault-eval-pipeline">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+      <div class="col col-center">
+        
+          <article class="card">
+  
+  <h2>OSDU Volve time-to-depth</h2>
+  <div class="card-body"><p>Time-to-depth workflow on the Volve dataset with ML-based mistie correction, built around the OSDU data platform.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>weather-agent-evals</h2>
+  <div class="card-body"><p>Agent and evaluation work on weather data — building and measuring AI agents against reproducible tests.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/weather-agent-evals">Repository &rarr;</a>
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Utah FORGE geothermal</h2>
+  <div class="card-body"><p>Comparing drilling data from well 16B against the 2022 microseismic cloud at the Utah FORGE enhanced geothermal site.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/forge-drill-through-Rapid-Hypothesis-Test">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+      <div class="col col-right">
+        
+          <article class="card">
+  
+  <h2>Planned: port congestion monitor</h2>
+  <div class="card-body"><p>Satellite imagery plus transportation data on Databricks (GCP), with scheduled runs, CI/CD model promotion and rollback, and a monitoring dashboard.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Planned: SAR flood mapping</h2>
+  <div class="card-body"><p>Sentinel-1 SAR flood mapping with Airflow and MLflow on GCP.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/sar-flood-pipeline">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

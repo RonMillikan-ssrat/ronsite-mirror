@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>segyscope: seismic files in Rust · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/segyscope/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/">&larr; All projects</a>
+    <h1>segyscope: seismic files in Rust</h1>
+    <div class="intro"><p>A fast reader for SEG-Y, the standard file format for seismic data. It comes as a command-line tool and as a Python package that returns NumPy arrays.</p></div>
+  </section>
+
+  <figure class="page-image">
+    <img src="/static/pages/img/site/segyscope.webp?v=8d4ea3b1dd" alt="Two views of a synthetic seismic cube: a vertical section of layered reflectors, and a time slice cut by a fault.">
+    <figcaption>A synthetic cube made by segyscope itself: folded reflectors cut by a fault. </figcaption>
+  </figure>
+
+  
+
+  
+  <div class="columns columns-3">
+    
+      <div class="col col-left">
+        
+          <article class="card">
+  
+  <h2>What it reads</h2>
+  <div class="card-body"><ul>
+<li>SEG-Y revisions 0, 1 and 2, with fixed-length traces</li>
+<li>IBM and IEEE floats, and integer formats</li>
+<li>EBCDIC or ASCII headers, detected automatically</li>
+<li>Inline and crossline geometry, worked out from the headers</li>
+</ul></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-center">
+        
+          <article class="card">
+  
+  <h2>Checked against segyio</h2>
+  <div class="card-body"><p>On a test cube of 75,000 traces, all 75 million samples matched segyio, the reference reader, bit for bit.</p>
+<table>
+<thead>
+<tr>
+<th>303 MiB cube, 2 vCPUs</th>
+<th>segyio</th>
+<th>segyscope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decode all traces</td>
+<td>0.214 s</td>
+<td>0.188 s</td>
+</tr>
+<tr>
+<td>Read one header column</td>
+<td>0.006 s</td>
+<td>0.003 s</td>
+</tr>
+</tbody>
+</table></div>
+  
+</article>
+
+        
+      </div>
+    
+      <div class="col col-right">
+        
+          <article class="card">
+  
+  <h2>Why Rust</h2>
+  <div class="card-body"><p>The file is memory-mapped, headers are read in place without copying, and traces are decoded in parallel on every core.</p></div>
+  
+</article>
+
+        
+          <article class="card">
+  
+  <h2>Code</h2>
+  <div class="card-body"><p>The code and its documentation are on GitHub.</p></div>
+  <a class="card-link" href="https://github.com/RonMillikan-ssrat/segyscope">Repository &rarr;</a>
+</article>
+
+        
+      </div>
+    
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

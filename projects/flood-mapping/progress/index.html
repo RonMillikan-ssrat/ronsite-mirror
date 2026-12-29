@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the model improved · Ron Millikan</title>
+  <meta name="description" content="Geophysics · HPC · Machine Learning Infrastructure">
+  <link rel="canonical" href="https://17.six-mev.com/projects/flood-mapping/progress/">
+  <link rel="stylesheet" href="/static/pages/css/site.css?v=a3d1f128f8">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Ron Millikan</span>
+        <span class="brand-tag">Geophysics · HPC · Machine Learning Infrastructure</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        
+          <a href="/">Home</a>
+        
+          <a href="/about/">About</a>
+        
+          <a href="/projects/" aria-current="true">Projects</a>
+        
+          <a href="/experience/">Experience</a>
+        
+          <a href="/contact/">Contact</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+  <section class="page-head">
+    <a class="back-link" href="/projects/flood-mapping/">&larr; Mapping water from radar satellites</a>
+    <h1>How the model improved</h1>
+    <div class="intro"><p>Version 1 learned only from another radar satellite, Sentinel-1. On ICEYE scenes it missed most
+      open water, and took dry desert for water. Retraining it with ICEYE scenes as well fixed most of the misses,
+      but marked more dry land. A second retraining, with more ICEYE scenes, cut much of that, but found less water in some scenes. It is the current model,
+      in use since 26 December 2026.</p></div>
+  </section>
+
+  <section class="flood" aria-label="Model comparison">
+  <figure class="flood-progress">
+    <a href="/static/pages/img/flood/progress.webp?v=0505312f7a"><img src="/static/pages/img/flood/progress.webp?v=0505312f7a" width="2664" height="3606" alt="Five scenes in rows: Sundarbans, East Java, Strait of Malacca, Namib and Atacama. Columns show the radar image, the known water, and the water marked by version 1, the first retraining and the current model. The scores are in the table below."></a>
+    <figcaption>Blue is water, and beige is land. “Found” is the share of the known permanent water that the model marked.
+      “False” is the share of the dry land that it marked. Each scene is turned so that north is roughly up; in the
+      Atacama row it is off by about 40°. Select the picture to see it full size.
+      Known water: made from <a href="https://esa-worldcover.org/">ESA WorldCover</a> 2021 (© ESA WorldCover project, contains
+      modified Copernicus Sentinel data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and
+      <a href="https://global-surface-water.appspot.com/">Global Surface Water</a> (source: EC JRC/Google).</figcaption>
+  </figure>
+
+  <div class="flood-scores">
+    <h2>The scores</h2>
+    <p>Full scenes, scored against public maps of permanent water. None of them was used to train any of these
+      models. The scores say nothing about floods, which have not been measured on ICEYE scenes.</p>
+    <table>
+      <thead>
+        <tr><th scope="col" rowspan="2">Scene</th><th scope="colgroup" colspan="3">Known water found</th><th scope="colgroup" colspan="3">Dry land marked as water</th></tr>
+        <tr><th scope="col">Version 1</th><th scope="col">First retraining</th><th scope="col">Current</th><th scope="col">Version 1</th><th scope="col">First retraining</th><th scope="col">Current</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Sundarbans</th><td>19%</td><td>66%</td><td>59%</td><td>&lt;0.1%</td><td>3.2%</td><td>1.0%</td></tr>
+        <tr><th scope="row">East Java</th><td>3.8%</td><td>79%</td><td>84%</td><td>&lt;0.1%</td><td>0.5%</td><td>0.3%</td></tr>
+        <tr><th scope="row">Strait of Malacca</th><td>0.0%</td><td>99%</td><td>95%</td><td>0.0%</td><td>14%</td><td>7.5%</td></tr>
+        <tr><th scope="row">Namib Sand Sea</th><td>0.0%</td><td>99.9%</td><td>99.8%</td><td>0.3%</td><td>11%</td><td>11%</td></tr>
+        <tr><th scope="row">Atacama Desert</th><td>15%</td><td>54%</td><td>16%</td><td>21%</td><td>8.8%</td><td>2.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="columns-title">Version 1 up close</h2>
+  <figure class="flood-hero">
+    <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/sundarbans-radar.webp?v=083d1e4bd7" width="2000" height="1163" alt="Radar image of the Sundarbans: pale mangrove islands split by dark, winding tidal channels, with the Bay of Bengal to the south.">
+  <img class="compare-top" src="/static/pages/img/flood/first-model/sundarbans-water.webp?v=8c1822574e" width="2000" height="1163" alt="The same image with the first model's water shown in blue, along many of the channels and part of the sea.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Sundarbans: share of the image showing the model's water">
+</div>
+
+    <figcaption><strong>Sundarbans, India and Bangladesh, 27 August 2026 (UTC).</strong>
+      Drag to compare. Version 1 follows many of the channels, but misses most of the open water in the full scene.</figcaption>
+  </figure>
+
+  <div class="flood-gallery flood-gallery-2">
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/java-radar.webp?v=454f9f0883" width="1200" height="900" loading="lazy" alt="Radar image of volcanoes with deeply grooved slopes, a wide flat crater, and the sea to the south.">
+  <img class="compare-top" src="/static/pages/img/flood/first-model/java-water.webp?v=4286a70f9d" width="1200" height="900" loading="lazy" alt="The same image with the first model's water shown in blue, on one part of the sea.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="88" step="1" aria-label="East Java: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>East Java, Indonesia.</strong> Version 1 finds only part of the Indian Ocean. 28 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/malacca-radar.webp?v=14e4cf818f" width="1200" height="900" loading="lazy" alt="Radar image of a sea strait with curling bright streaks, ships as bright dots, and an airport on the northern shore.">
+  <img class="compare-top" src="/static/pages/img/flood/first-model/malacca-water.webp?v=14e4cf818f" width="1200" height="900" loading="lazy" alt="The same image. The first model marks no water, so nothing is blue.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Strait of Malacca: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>Strait of Malacca.</strong> Most of this view is sea, but version 1 marks none of it. 27 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/namib-radar.webp?v=f40c3b83b1" width="1200" height="900" loading="lazy" alt="Radar image of long parallel dune ridges, cut by a pale dry valley.">
+  <img class="compare-top" src="/static/pages/img/flood/first-model/namib-water.webp?v=2079ddaeb9" width="1200" height="900" loading="lazy" alt="The same image with the first model's water shown as small blue patches between the dunes.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Namib Sand Sea: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>Namib Sand Sea, Namibia.</strong> The blue specks are almost certainly false: they sit in dark hollows and shadows between the dunes. 17 August 2026.</figcaption>
+    </figure>
+    <figure>
+      <div class="compare" data-compare>
+  <img src="/static/pages/img/flood/atacama-radar.webp?v=07546e6bdd" width="1600" height="1167" loading="lazy" alt="Radar image of the Atacama Desert with the pale Salar de Atacama salt flat in the middle.">
+  <img class="compare-top" src="/static/pages/img/flood/first-model/atacama-water.webp?v=6c0cff649a" width="1600" height="1167" loading="lazy" alt="The same image with the first model's water shown in blue across dry desert.">
+  <span class="compare-line" aria-hidden="true"></span>
+  <span class="compare-tag compare-tag-left" aria-hidden="true">Model’s water</span>
+  <span class="compare-tag compare-tag-right" aria-hidden="true">Radar</span>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Atacama: share of the image showing the model's water">
+</div>
+
+      <figcaption><strong>Atacama Desert, Chile.</strong> Version 1 marked 21% of the full scene as water, and most of that is dry ground. 18 August 2026.</figcaption>
+    </figure>
+  </div>
+
+  <p class="flood-credit">Radar images: contains ICEYE open data,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from the
+    <a href="https://registry.opendata.aws/iceye-opendata/">ICEYE SAR Open Dataset</a>.
+    Rotated to north-up, cropped and contrast-stretched; water overlay added.</p>
+
+  </section>
+  <script src="/static/pages/js/flood.js?v=5b34c39e9d" defer></script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Ron Millikan</span>
+      <a href="https://github.com/RonMillikan-ssrat">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
